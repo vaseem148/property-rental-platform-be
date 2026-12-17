@@ -1,0 +1,31 @@
+# Render Blueprint for the Sakan API (https://render.com/docs/blueprint-spec).
+# Render dashboard > New > Blueprint > pick this repo. It asks for the values marked `sync: false`.
+# After the web app is live on Vercel, add WEB_ORIGIN=https://<your-app>.vercel.app in the
+# service's Environment tab so Socket.io chat accepts the browser.
+services:
+  - type: web
+    name: sakan-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # NODE_ENV=production would make pnpm skip devDependencies, which the Nest build needs.
+    buildCommand: NODE_ENV=development npx --yes pnpm@11.3.0 install --frozen-lockfile && npx --yes pnpm@11.3.0 run build
+    startCommand: node dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: 'true'
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: AUTO_SEED
+        value: 'true'
+      - key: SWAGGER_ENABLED
+        value: 'true'

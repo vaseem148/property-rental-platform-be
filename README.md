@@ -288,7 +288,12 @@ the Docker image.
 **Database: Neon.** Create a project and copy the pooled connection string
 (`postgresql://...neon.tech/neondb?sslmode=require`).
 
-**API: Render** (Web Service) or **Railway**:
+**API: Render (one click).** Render dashboard > New > Blueprint > this repo. [`render.yaml`](render.yaml)
+sets the build and start commands, the health check and production flags, and generates
+`JWT_ACCESS_SECRET`; you paste `DATABASE_URL`. Once the web app is live, add `WEB_ORIGIN` (the
+Vercel URL) in the service's Environment tab.
+
+**API: manual setup** on Render (Web Service) or **Railway**:
 
 | Setting       | Value                                                                                                                                                                                                               |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
