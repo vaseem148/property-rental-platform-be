@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+drizzle/meta
+pnpm-lock.yaml
+.pglite-data
+uploads

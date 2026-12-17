@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.env
+.pglite-data
+uploads
+.git
+.github
+*.md

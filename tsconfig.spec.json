@@ -1,0 +1,12 @@
+{
+  // Jest-only: Nest 12 ships ESM-only packages and Jest supports require(esm) natively only on
+  // Node 24.9+, so tests transpile those packages (and our sources) to CommonJS on the fly.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node10",
+    "ignoreDeprecations": "6.0",
+    "allowJs": true,
+    "sourceMap": false
+  }
+}

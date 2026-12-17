@@ -1,0 +1,46 @@
+# Local production-like stack: PostgreSQL + the API.
+#   docker compose up --build
+# The API applies migrations and seeds demo data on first start.
+# Optional: put ANTHROPIC_API_KEY in .env to enable Claude-powered search.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sakan
+      POSTGRES_PASSWORD: sakan
+      POSTGRES_DB: sakan
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sakan -d sakan']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    # Values below win over anything in .env.
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://sakan:sakan@postgres:5432/sakan
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      # Local-only secret; set a real one (openssl rand -base64 48) for anything public.
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-docker-compose-secret-not-for-production-use}
+      COOKIE_SECURE: 'false'
+    ports:
+      - '4000:4000'
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  pgdata:
+  uploads:

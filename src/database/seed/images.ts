@@ -1,0 +1,62 @@
+// Every URL below was checked to return HTTP 200 with an image/jpeg body.
+const unsplash = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+
+export const LIVING_ROOMS = [
+  '1502672260266-1c1ef2d93688',
+  '1522708323590-d24dbb6b0267',
+  '1560448204-e02f11c3d0e2',
+  '1493809842364-78817add7ffb',
+  '1505691938895-1758d7feb511',
+  '1600607687939-ce8a6c25118c',
+  '1600210492486-724fe5c67fb0',
+  '1586023492125-27b2c045efd7',
+  '1567767292278-a4f21aa2d36e',
+  '1554995207-c18c203602cb',
+  '1598928506311-c55ded91a20c',
+  '1618221195710-dd6b41faaea6',
+  '1600121848594-d8644e57abab',
+  '1536376072261-38c75010e6c9',
+  '1604014237800-1c9102c219da',
+  '1600573472550-8090b5e0745e',
+  '1502005229762-cf1b2da7c5d6',
+  '1606074280798-2dabb75ce10c',
+  '1560185007-cde436f6a4d0',
+].map(unsplash);
+
+export const BEDROOMS = [
+  '1556020685-ae41abfc9365',
+  '1505693416388-ac5ce068fe85',
+  '1540518614846-7eded433c457',
+  '1617104678098-de229db51175',
+  '1631049307264-da0ec9d70304',
+  '1616594039964-ae9021a400a0',
+  '1615874959474-d609969a20ed',
+  '1560185893-a55cbc8c57e8',
+  '1595526114035-0d45ed16cfbf',
+  '1512918728675-ed5a9ecdebfd',
+].map(unsplash);
+
+export const KITCHENS = [
+  '1484154218962-a197022b5858',
+  '1556912173-3bb406ef7e77',
+  '1600489000022-c2086d79f9d4',
+].map(unsplash);
+
+export const VILLA_EXTERIORS = [
+  '1512917774080-9991f1c4c750',
+  '1600596542815-ffad4c1539a9',
+  '1600585154340-be6161a56a0c',
+  '1613490493576-7fde63acd811',
+  '1580587771525-78b9dba3b914',
+  '1564013799919-ab600027ffc6',
+  '1613977257363-707ba9348227',
+  '1602343168117-bb8ffe3e2e9f',
+  '1523217582562-09d0def993a6',
+].map(unsplash);
+
+export const TOWNHOUSE_EXTERIORS = ['1600566753190-17f0baa2a6c3', '1600047509807-ba8f99d2cdde'].map(
+  unsplash,
+);
+
+export const TOWERS = ['1545324418-cc1a3fa10c00', '1594484208280-efa00f96fc21'].map(unsplash);
